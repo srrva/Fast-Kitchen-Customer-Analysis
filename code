@@ -1,0 +1,28 @@
+SELECT
+  *,
+  (
+    SELECT
+      AVG(c)
+    FROM
+      (
+        VALUES(subtotal),
+          (tip),
+          (total)
+      ) AS T(c)
+  ) AS AverageOfColumns
+FROM
+  fastkitchen.orders
+  WHERE order_type IN ('onsite','carryout','delivery');
+-- who spends the most on orders^?
+
+SELECT
+  o.order_id,
+  o.user_id,
+  o.total,
+  u.zip
+FROM
+  fastkitchen.orders o
+LEFT JOIN fastkitchen.users u
+  ON o.user_id = u.user_id
+  ORDER BY o.total DESC;
+-- What zip code are they in?
